@@ -85,4 +85,3 @@ runs:
         team: ${{ inputs.team }}
         image_suffix: ${{ inputs.env }}
         salsa: ${{ inputs.salsa }}
-        no_cache: ${{ inputs.disable-docker-cache }}
