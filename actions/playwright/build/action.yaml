@@ -2,10 +2,6 @@ name: "Builds a speedy demo version of the app and pushes it to Github Package R
 description: "Enables you to use the container in as a service container in your e2e execution step"
 
 inputs:
-  node:
-    description: "Node version to use, defaults to 24"
-    required: false
-    default: "24"
   GITHUB_TOKEN:
     description: 'GitHub authentication token (usually secrets.GITHUB_TOKEN)'
     required: true
@@ -19,10 +15,6 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: navikt/tsm-workflows/actions/yarn@main
-      with:
-        READER_TOKEN: ${{ inputs.GITHUB_TOKEN }}
-        node: ${{ inputs.node }}
     - name: Build e2e version of app
       shell: bash
       run: |
