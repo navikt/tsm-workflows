@@ -10,10 +10,6 @@ inputs:
     description: Install dependencien for specific workspace
     required: false
     type: string
-  node:
-    description: "Node version to use, defaults to 24"
-    required: false
-    default: "24"
 
 runs:
   using: "composite"
@@ -24,7 +20,7 @@ runs:
     - uses: actions/setup-node@v7
       id: setup-node
       with:
-        node-version: ${{ inputs.node }}
+        node-version-file: '.mise.toml'
         cache: yarn
     - id: set-env
       shell: bash
